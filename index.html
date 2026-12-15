@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Universe Simulator — Explore, compare and collide the cosmos in 3D</title>
+<meta name="description" content="Fly from Earth to the Milky Way in real-time 3D. Compare the largest stars and black holes at true scale, and run real physics: asteroid impacts, supernovae, black holes eating stars. For iPhone and iPad.">
+<meta property="og:title" content="Universe Simulator">
+<meta property="og:description" content="Explore, compare and collide the cosmos in real-time 3D. For iPhone and iPad.">
+<meta property="og:image" content="https://taipham1803.github.io/universe-simulator-releases/assets/hero.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="">Universe Simulator</a>
+    <div class="links">
+      <a href="#explore">Explore</a>
+      <a href="#scale">Scale</a>
+      <a href="#simulate">Simulate</a>
+      <a href="#pricing">Pricing</a>
+      <a href="guide/">Guide</a>
+      <a class="btn small app-store-link" href="#download">Get the app</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <img class="poster" src="assets/hero.jpg" alt="">
+  <video autoplay muted loop playsinline preload="metadata" poster="assets/hero.jpg" id="heroVideo">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+  <div class="content">
+    <span class="eyebrow">For iPhone &amp; iPad</span>
+    <h1>The universe,<br><span class="grad">in your hands.</span></h1>
+    <p class="lead">Fly from Earth to the edge of the Milky Way. Put the biggest stars and black holes side by side at true scale. Then crash planets together and watch real physics unfold.</p>
+    <div class="cta">
+      <a class="btn app-store-link" href="#download">Download on the App Store</a>
+      <a class="btn ghost" href="#explore">See what's inside</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll to explore ↓</div>
+</header>
+
+<main>
+<section id="explore">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="tag">Real-time 3D</span>
+      <h2>Zoom across <span class="grad">25 orders of magnitude</span></h2>
+      <p class="sub">One seamless pinch takes you from a city on Earth to the planets, the nearest stars and whole galaxies. Every orbit follows real ephemerides — scrub time forwards or backwards and watch the sky move.</p>
+    </div>
+
+    <div class="feature reveal">
+      <div class="media"><img src="assets/saturn.jpg" alt="Saturn and its rings rendered in Universe Simulator" loading="lazy"></div>
+      <div>
+        <span class="tag">Solar System</span>
+        <h3>Every planet, every ring, in real light.</h3>
+        <p>High-resolution surfaces, atmospheres that glow at the limb, cloud layers, city lights on Earth's night side and ring shadows on Saturn.</p>
+        <ul class="ticks">
+          <li>Planets, dwarf planets, moons, comets and asteroids</li>
+          <li>Real positions for any date — play time up to a year per second</li>
+          <li>Tap anything to fly there and read the facts</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature flip reveal">
+      <div class="media"><img src="assets/hero.jpg" alt="A supermassive black hole with a lensed accretion disk" loading="lazy"></div>
+      <div>
+        <span class="tag">Black holes</span>
+        <h3>See light bend around TON 618.</h3>
+        <p>Gravitational lensing is ray-traced on your device: the accretion disk wraps over and under the shadow, stars behind are smeared into arcs, and the photon ring glows at the edge.</p>
+        <ul class="ticks">
+          <li>Sagittarius A*, M87*, Phoenix A, TON 618 and more</li>
+          <li>Doppler-beamed disks — one side brighter, as in reality</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature reveal">
+      <div class="media"><img src="assets/galaxy.jpg" alt="The Andromeda galaxy" loading="lazy"></div>
+      <div>
+        <span class="tag">Deep space</span>
+        <h3>Galaxies and nebulae you can orbit.</h3>
+        <p>Andromeda, the Whirlpool, the Sombrero and the Milky Way itself, built from tens of thousands of stars. Fly through the Crab Nebula and the Ring Nebula.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scale">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="tag">True scale</span>
+      <h2>How big is <span class="grad">big?</span></h2>
+      <p class="sub">Drag the slider. In the app you can put up to six objects side by side in 3D and fly between them.</p>
+    </div>
+    <div class="scale reveal">
+      <div class="stage" id="stage"></div>
+      <input type="range" id="scaleRange" min="0" max="7" step="1" value="0" aria-label="Choose an object to compare">
+      <div class="readout"><span>Earth</span><span>Stephenson 2-18</span></div>
+      <div class="fact" id="fact"></div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b class="grad">88+</b><span>stars, black holes, planets &amp; galaxies</span></div>
+      <div class="stat"><b class="grad">2,150×</b><span>the Sun: the largest known star</span></div>
+      <div class="stat"><b class="grad">40 B</b><span>solar masses in TON 618</span></div>
+      <div class="stat"><b class="grad">7</b><span>languages</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="simulate">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="tag">Real physics</span>
+      <h2>Make worlds <span class="grad">collide.</span></h2>
+      <p class="sub">Smoothed-particle hydrodynamics and N-body gravity run live on your phone. Change the mass, speed and angle, then rewind, slow down and replay the moment of impact.</p>
+    </div>
+    <div class="sims">
+      <div class="sim reveal"><span class="free">FREE</span><img src="assets/impact.jpg" alt="" loading="lazy"><div class="cap"><b>Asteroid hits Earth</b><small>Melt the crust with a dwarf-planet-sized impactor.</small></div></div>
+      <div class="sim reveal"><img src="assets/collision.jpg" alt="" loading="lazy"><div class="cap"><b>Planet collision</b><small>The giant impact that made our Moon.</small></div></div>
+      <div class="sim reveal"><img src="assets/supernova.jpg" alt="" loading="lazy"><div class="cap"><b>Supernova</b><small>A core collapses and blasts a star apart.</small></div></div>
+      <div class="sim reveal"><img src="assets/merger.jpg" alt="" loading="lazy"><div class="cap"><b>Milky Way meets Andromeda</b><small>Billions of years in seconds.</small></div></div>
+      <div class="sim reveal"><img src="assets/tde.jpg" alt="" loading="lazy"><div class="cap"><b>Black hole eats a star</b><small>Tidal disruption and spaghettification.</small></div></div>
+      <div class="sim reveal"><img src="assets/kilonova.jpg" alt="" loading="lazy"><div class="cap"><b>Neutron star merger</b><small>A kilonova forges gold.</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="tag">Fair pricing</span>
+      <h2>Start free. <span class="grad">Keep it forever.</span></h2>
+      <p class="sub">The free version never loses content in an update. One purchase unlocks everything on all your devices, with Family Sharing.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <div class="note">With ads</div>
+        <ul class="ticks">
+          <li>The whole Solar System</li>
+          <li>5 giant stars + Sagittarius A*</li>
+          <li>Asteroid impact simulation</li>
+          <li>Compare 2 objects</li>
+        </ul>
+      </div>
+      <div class="plan best reveal">
+        <span class="ribbon">BEST VALUE</span>
+        <h3>Pro</h3>
+        <div class="price">$19.99 <small>once</small></div>
+        <div class="note">or $14.99 / year with a 7-day free trial</div>
+        <ul class="ticks">
+          <li>All stars, black holes, galaxies &amp; nebulae</li>
+          <li>All 9 simulations with custom settings</li>
+          <li>Compare up to 6 objects</li>
+          <li>No ads, every future update</li>
+        </ul>
+      </div>
+      <div class="plan reveal">
+        <h3>No Ads</h3>
+        <div class="price">$4.99 <small>once</small></div>
+        <div class="note">Free content, zero ads</div>
+        <ul class="ticks">
+          <li>Everything in Free</li>
+          <li>Removes every ad, forever</li>
+          <li>Upgrade to Pro any time</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:820px">
+    <h2 class="center reveal">Questions</h2>
+    <details class="reveal"><summary>Which devices are supported?</summary><p>iPhone and iPad running iOS / iPadOS 18 or later. Macs with Apple silicon can run the iPad version. Graphics quality adapts automatically and can be changed in Settings.</p></details>
+    <details class="reveal"><summary>Is the physics real?</summary><p>Simulations use smoothed-particle hydrodynamics (SPH) for planets and stars, Barnes–Hut N-body gravity and real units. They are simplified so they run live on a phone, so treat them as accurate in spirit, not as research results. Sizes, masses and distances in the library come from NASA, ESA and peer-reviewed catalogues.</p></details>
+    <details class="reveal"><summary>Will free features ever be locked later?</summary><p>No. What is free in version 1.0 stays free in every future version.</p></details>
+    <details class="reveal"><summary>I bought Pro on another device. How do I get it back?</summary><p>Open Settings → Restore purchases while signed in with the same Apple Account. Purchases are also shared with your Family Sharing group.</p></details>
+    <details class="reveal"><summary>Does it work offline?</summary><p>Yes. Everything runs on your device; no account and no internet connection are needed.</p></details>
+    <details class="reveal"><summary>What data do you collect?</summary><p>No account and no personal data. The free version shows ads from Google AdMob (with consent where required) and the app sends anonymous crash reports. Read the <a href="privacy/">privacy policy</a>.</p></details>
+  </div>
+</section>
+
+<section id="download" class="center">
+  <div class="wrap reveal">
+    <img src="assets/icon.png" alt="" style="width:120px;height:120px;border-radius:28px;margin:0 auto 24px;box-shadow:0 20px 60px rgba(139,108,255,.4)">
+    <h2>Your pocket <span class="grad">universe</span> awaits.</h2>
+    <p class="sub" style="margin:0 auto 30px">Free on the App Store for iPhone and iPad.</p>
+    <a class="btn app-store-link" href="#download">Download on the App Store</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Tai Pham</span>
+    <div class="links">
+      <a href="guide/">User guide</a>
+      <a href="support/">Support</a>
+      <a href="privacy/">Privacy</a>
+      <a href="terms/">Terms</a>
+      <a href="attribution/">Credits</a>
+      <a href="mailto:codedesigndev@gmail.com">codedesigndev@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// App Store link (filled in once the listing is live)
+const APP_STORE_URL = "";
+if (APP_STORE_URL) document.querySelectorAll(".app-store-link").forEach(a => a.href = APP_STORE_URL);
+
+// Twinkling background stars
+(() => {
+  const c = document.getElementById("stars"), g = c.getContext("2d");
+  let stars = [], w, h, dpr;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr;
+    c.style.width = innerWidth + "px"; c.style.height = innerHeight + "px";
+    stars = Array.from({ length: Math.round(innerWidth * innerHeight / 5000) }, () => ({
+      x: Math.random() * w, y: Math.random() * h, r: (Math.random() * 1.2 + 0.3) * dpr,
+      p: Math.random() * 6.28, s: 0.4 + Math.random() * 1.6, z: Math.random()
+    }));
+  }
+  function draw(t) {
+    g.clearRect(0, 0, w, h);
+    const sy = scrollY * dpr;
+    for (const s of stars) {
+      const a = reduce ? 0.7 : 0.45 + 0.45 * Math.sin(t / 1000 * s.s + s.p);
+      const y = ((s.y - sy * s.z * 0.15) % h + h) % h;
+      g.globalAlpha = a; g.fillStyle = "#fff";
+      g.beginPath(); g.arc(s.x, y, s.r, 0, 6.283); g.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  addEventListener("resize", size); size(); requestAnimationFrame(draw);
+  if (reduce) addEventListener("scroll", () => draw(0), { passive: true });
+})();
+
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// Hide the hero video if it cannot load (poster image stays)
+const hv = document.getElementById("heroVideo");
+hv.addEventListener("error", () => hv.remove(), true);
+
+// Interactive size comparison (log-scaled stage, true ratios in the text)
+(() => {
+  const items = [
+    ["Earth", 6371, "#4d8cff"], ["Jupiter", 69911, "#d9b27f"], ["Sun", 696340, "#ffcf6a"],
+    ["Sirius A", 1.711 * 696340, "#cfe0ff"], ["Rigel", 78.9 * 696340, "#b7ccff"],
+    ["Betelgeuse", 764 * 696340, "#ff9a4d"], ["UY Scuti", 909 * 696340, "#ff8a3d"],
+    ["Stephenson 2-18", 2150 * 696340, "#ff6a2a"]
+  ];
+  const stage = document.getElementById("stage"), range = document.getElementById("scaleRange"), fact = document.getElementById("fact");
+  const orbs = items.map(([name, r, col]) => {
+    const d = document.createElement("div"); d.className = "orb";
+    d.style.background = `radial-gradient(circle at 35% 35%, #fff8, ${col} 45%, ${col}66 80%, transparent 82%)`;
+    d.style.boxShadow = `0 0 60px ${col}55`;
+    d.innerHTML = `<span>${name}</span>`; stage.appendChild(d); return d;
+  });
+  const fmt = n => n >= 1000 ? Math.round(n).toLocaleString("en-US") : n >= 10 ? n.toFixed(0) : n.toFixed(1);
+  function update() {
+    const k = +range.value, big = items[k][1], H = stage.clientHeight - 70, W = stage.clientWidth;
+    // the selected object fills the height; smaller ones shrink in true proportion (min 3 px)
+    let x = 30;
+    items.forEach(([name, r], i) => {
+      const o = orbs[i], d = Math.max(3, H * r / big);
+      const show = i <= k;
+      o.style.width = o.style.height = d + "px";
+      o.style.left = x + "px"; o.style.opacity = show ? 1 : 0;
+      o.querySelector("span").style.opacity = (d > 14 || i === k) ? 1 : 0;
+      if (show) x += d + Math.max(18, d * 0.05);
+    });
+    const shift = Math.min(0, W - 30 - x);
+    orbs.forEach(o => o.style.transform = `translateX(${shift}px)`);
+    fact.innerHTML = k === 0 ? "Earth: 12,742 km across." :
+      `${items[k][0]} is <b class="grad">${fmt(items[k][1] / 6371)}×</b> wider than Earth and <b class="grad">${fmt(items[k][1] / 696340)}×</b> wider than the Sun.`;
+  }
+  range.addEventListener("input", update); addEventListener("resize", update); update();
+  // gentle autoplay until the visitor touches it
+  let auto = setInterval(() => { range.value = (+range.value + 1) % 8; update(); }, 1800);
+  range.addEventListener("pointerdown", () => clearInterval(auto), { once: true });
+})();
+</script>
+</body>
+</html>
