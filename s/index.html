@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open a Sandbox scenario — Universe Simulator</title>
+<meta name="description" content="Someone shared a Universe Simulator Sandbox scenario with you.">
+<meta name="theme-color" content="#05060a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/icon.png" alt="">Universe Simulator</a>
+  </div>
+</nav>
+<main class="doc">
+<h1>A Sandbox scenario for you</h1>
+<p>Someone shared planets, stars and black holes they set up in Universe Simulator 3D. Open it in the app to watch what gravity does next.</p>
+<p><a id="open" class="btn" href="#">Open in the app</a></p>
+<p>Don't have the app yet? <a href="https://apps.apple.com/app/id6847802598">Get Universe Simulator 3D on the App Store</a>, then come back to this page and tap “Open in the app”. The Sandbox is part of Pro.</p>
+</main>
+<script>
+// The layout travels in the #fragment (never sent to a server): v1;kind,x,y,vx,vy[,mass];...
+(function () {
+  var code = decodeURIComponent(location.hash.slice(1));
+  var ok = /^v1(;[a-z_]+(,-?[0-9.]+){4,5})+$/.test(code);
+  var link = document.getElementById('open');
+  if (!ok) { link.style.display = 'none'; return; }
+  var url = 'universesim://sandbox?c=' + encodeURIComponent(code);
+  link.href = url;
+  setTimeout(function () { location.href = url; }, 300);
+})();
+</script>
+</body>
+</html>
